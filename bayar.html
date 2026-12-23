@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembayaran</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+<sc-if value="{{ kosong }}"><section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); min-height: 460px"><img src="gambar/sangkar.webp" alt="Sangkar terbuka berisi hadiah" style="display: block; height: auto; width: 220px; margin-bottom: 28px"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(48px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -0.02em">Belum ada yang dipilih.</h1><p style="margin: 24px 0 32px; font-size: 21px">Pilih satu buku atau kelas dulu.</p><a href="perpustakaan.html" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Buka perpustakaan</a></section></sc-if>
+<sc-if value="{{ ada }}"><section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 120px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px">
+<div style="flex: 1 1 420px; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(48px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -0.02em">{{ judul }}</h1>
+<div style="margin: 40px 0 32px; max-width: 520px"><dc-import name="Kartu" nama="{{ alias }}" polos="{{ tanpaNama }}" terbit="{{ tidak }}" peran="Telur"></dc-import></div>
+<sc-if value="{{ tanpaNama }}"><p style="margin: 0 0 16px">Kartumu belum bernama.</p><a href="buat.html" style="display: inline-block; box-sizing: border-box; color: #EDE6D6; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 54px; padding: 0 26px">Buat nama rahasia dulu</a></sc-if></div>
+<div style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; border: 1px solid #C8963E; padding: clamp(24px, 4vw, 44px)">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 38px; line-height: 1.1; margin-bottom: 18px">Pesananmu</h2><sc-for list="{{ isi }}" as="i"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #6B5327"><span>{{ i.nama }}</span><span style="white-space: nowrap">{{ i.harga }}</span></div></sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid #C8963E; font-weight: 600"><span>Total</span><span style="font-family: 'Bodoni Moda', serif; font-size: 38px; line-height: 1.1; color: #F0C674">{{ total }}</span></div>
+<sc-if value="{{ isian }}"><label for="surel" style="display: block; margin: 16px 0 10px; font-weight: 600">Email untuk menerima kartu</label><input id="surel" type="email" autocomplete="email" value="{{ surel }}" onChange="{{ ketik }}" style="width: 100%; height: 58px; box-sizing: border-box; padding: 0 18px; background: #000000; color: #EDE6D6; border: 1px solid #C8963E; border-radius: 0; font-family: Inter, sans-serif; font-size: 19px">
+<p style="margin: 28px 0 12px; font-weight: 600">Cara bayar</p><div role="group" aria-label="Cara bayar" style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ cara }}" as="o"><button type="button" aria-pressed="{{ o.aktif }}" onClick="{{ o.pilih }}" style="flex: 1 1 120px; min-height: 56px; padding: 0 12px; border: 1px solid #C8963E; border-radius: 0; background: {{ o.latar }}; color: {{ o.warna }}; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">{{ o.nama }}</button></sc-for></div>
+<sc-if value="{{ remaja }}"><label style="display: flex; gap: 14px; align-items: flex-start; margin-top: 28px"><input type="checkbox" checked="{{ izin }}" onChange="{{ ubahIzin }}" style="width: 24px; height: 24px; flex: 0 0 24px; margin: 2px 0 0; accent-color: #F0C674"><span>Orang tua atau waliku sudah menyetujui pembelian ini.</span></label></sc-if>
+<button type="button" onClick="{{ bayar }}" style="min-height: 56px; padding: 0 28px; background: #F0C674; color: #000000; border: 0; border-radius: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; cursor: pointer; width: 100%; min-height: 60px; margin-top: 28px">Bayar {{ total }}</button><p role="status" style="margin: 14px 0 0; min-height: 29px; color: #C9BFA9">{{ pesan }}</p></sc-if>
+<sc-if value="{{ tunggu }}"><div role="status" style="padding-top: 24px"><p style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-size: 30px; line-height: 1.2">Menunggu pembayaran</p><p style="margin: 0 0 24px; color: #C9BFA9">{{ petunjuk }}</p>
+<div style="box-sizing: border-box; padding: 28px; background: #EDE6D6; color: #0A0A0B; text-align: center; margin-bottom: 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: clamp(18px, 2vw, 24px); overflow-wrap: anywhere">{{ kode }}</div></div>
+<a href="terbit.html" onClick="{{ lunas }}" style="display: block; text-align: center; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Simulasikan pembayaran masuk</a><button type="button" onClick="{{ batal }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer; width: 100%; margin-top: 12px">Ganti cara bayar</button></div></sc-if>
+<p style="margin: 20px 0 0; font-size: 16px; color: #C9BFA9">Uang kembali dalam 7 hari bila buku belum diunduh. Ini masih contoh, belum memproses uang.</p>
+</div></section></sc-if>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { surel: '', cara: 0, izin: false, tahap: 1, pesan: '' };
+renderVals() {
+const s = this.state, d = this.simpanan(), demo = !d.mulai;
+const pil = (l, kini, fn) => l.map((nama, i) => ({ nama, aktif: kini === i, latar: kini === i ? '#F0C674' : '#000000', warna: kini === i ? '#000000' : '#EDE6D6', pilih: () => fn(i) }));
+const isi = d.isi && d.isi.length ? d.isi : (demo ? [{ nama: 'Kartu Arsip, semua judul', harga: 'Rp1.290.000' }] : []);
+const total = d.isi && d.isi.length ? d.total : 'Rp1.290.000', C = ['QRIS', 'Transfer bank', 'E-wallet'];
+return {
+kosong: isi.length === 0, ada: isi.length > 0, isi, total, tidak: false, alias: d.alias || 'Bara Senyap', tanpaNama: !demo && !d.alias,
+judul: s.tahap === 1 ? 'Satu langkah lagi.' : 'Hampir terbit.', isian: s.tahap === 1, tunggu: s.tahap === 2, remaja: !!d.remaja,
+surel: s.surel, ketik: (e) => this.setState({ surel: e.target.value, pesan: '' }), izin: s.izin, ubahIzin: () => this.setState({ izin: !s.izin, pesan: '' }),
+cara: pil(C, s.cara, (i) => this.setState({ cara: i })), pesan: s.pesan,
+bayar: () => {
+if (!demo && !d.alias) return this.setState({ pesan: 'Buat nama rahasia dulu supaya kartunya bisa terbit.' });
+if (!/.+@.+\..+/.test(s.surel)) return this.setState({ pesan: 'Tulis alamat email yang lengkap.' });
+if (d.remaja && !s.izin) return this.setState({ pesan: 'Pembelian ini perlu persetujuan orang tua atau wali.' });
+this.setState({ tahap: 2, pesan: '' });
+},
+petunjuk: ['Pindai QRIS ini dengan aplikasi bank atau e-wallet. Berlaku 15 menit.', 'Transfer sesuai total ke nomor virtual account ini. Berlaku 24 jam.', 'Buka aplikasi e-wallet, lalu setujui tagihannya. Berlaku 15 menit.'][s.cara],
+kode: ['[KODE QRIS MUNCUL DI SINI]', '[NOMOR VIRTUAL ACCOUNT]', '[TOMBOL BUKA E-WALLET]'][s.cara],
+batal: () => this.setState({ tahap: 1 }),
+lunas: () => this.simpan({ terbit: true, punya: Array.from(new Set((d.punya || []).concat(isi.map((x) => x.nama)))), baru: isi.map((x) => x.nama), isi: [], p: {} })
+};
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

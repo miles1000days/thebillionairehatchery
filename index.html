@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerbang TBH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="min-height: 900px; box-sizing: border-box; padding: 32px 20px 32px; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center">
+<sc-if value="{{ tutup }}"><img src="gambar/pintu.webp" alt="Telur mengetuk pintu besar bermata" style="display: block; height: auto; width: min(88vw, 500px)"></sc-if><sc-if value="{{ buka }}"><img src="gambar/retak.webp" alt="Telur retak dan memancarkan cahaya emas" style="display: block; height: auto; width: min(74vw, 350px)"></sc-if>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1.05">{{ judul }}</h1><label for="kunci" style="color: #C9BFA9">{{ teks }}</label>
+<sc-if value="{{ tutup }}"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"><input id="kunci" type="text" maxlength="4" autocomplete="off" value="{{ kode }}" onChange="{{ ketik }}" style="width: 260px; height: 58px; box-sizing: border-box; background: #000000; color: #F0C674; border: 0; border-bottom: 2px solid #C8963E; border-radius: 0; text-align: center; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 30px; letter-spacing: 16px; padding: 0 0 0 16px"><button type="button" onClick="{{ ketuk }}" style="min-height: 56px; padding: 0 28px; background: #F0C674; color: #000000; border: 0; border-radius: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; cursor: pointer">Ketuk</button></div></sc-if>
+<sc-if value="{{ buka }}"><a href="beranda.html" onClick="{{ catat }}" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Masuk</a></sc-if>
+<p style="margin: 0; font-size: 16px"><a href="beranda.html" onClick="{{ catat }}" style="text-underline-offset: 5px">Masuk tanpa kata kunci</a></p></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { kode: '', buka: false, salah: false };
+renderVals() {
+const s = this.state;
+return {
+catat: () => this.simpan({}),
+kode: s.kode, buka: s.buka, tutup: !s.buka,
+judul: s.buka ? 'Cangkangnya retak.' : 'Siapa yang mengetuk?',
+teks: s.buka ? 'Kamu sudah membaca polanya.' : (s.salah ? 'Belum. Petunjuknya ada di Instagram TBH.' : 'Empat huruf. Kata pertama dari semboyan kami.'),
+ketik: (e) => this.setState({ kode: e.target.value.toUpperCase(), salah: false }),
+ketuk: () => this.setState(s.kode.trim().toUpperCase() === 'BACA' ? { buka: true } : { salah: true })
+};
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

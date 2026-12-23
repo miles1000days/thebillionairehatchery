@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman buku</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px 88px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+<div style="width: min(100%, 420px)"><dc-import name="Sampul" i="{{ nomor }}"></dc-import></div></div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<p style="margin: 0; color: #C9BFA9">Membaca Warren Buffett, buku {{ no }} dari VI</p>
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(54px, 7vw, 96px); line-height: 1; letter-spacing: -0.02em">{{ judul }}</h1>
+<p style="margin: 0; max-width: 520px; font-size: 21px">{{ ringkas }}</p>
+<div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 48px; line-height: 1.1; color: #F0C674">Rp99.000</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px"><sc-if value="{{ belum }}"><a href="perpustakaan.html" onClick="{{ ambil }}" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Ambil buku ini</a></sc-if><sc-if value="{{ milik }}"><a href="baca.html" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Baca sekarang</a></sc-if><sc-if value="{{ gratis }}"><a href="baca.html" style="line-height: 48px; text-underline-offset: 6px">Baca bab pertama gratis</a></sc-if><sc-if value="{{ nanti }}"><span style="color: #C9BFA9">Bab pertama buku ini sedang disunting.</span></sc-if></div>
+</div>
+</section>
+<section style="background: #EDE6D6; color: #0A0A0B"><div style="max-width: 1240px; margin: 0 auto; padding: 104px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 56px 88px">
+<div style="flex: 1 1 520px; min-width: 0"><h2 style="margin: 0 0 32px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 52px; line-height: 1.06">Isi buku</h2><ol style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0B"><sc-for list="{{ bab }}" as="b"><li style="display: flex; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #A3987F; font-size: 21px"><span style="flex: 0 0 28px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 26px">{{ b.no }}</span><span>{{ b.nama }}</span></li></sc-for></ol></div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; font-size: 19px"><dt style="font-weight: 600">Panjang</dt><dd style="margin: 0 0 20px">Sekitar 500 halaman</dd><dt style="font-weight: 600">Format</dt><dd style="margin: 0 0 20px">Ruang baca online dan PDF bernomor seri</dd><dt style="font-weight: 600">Status</dt><dd style="margin: 0 0 20px">Sedang disunting, target Maret 2027</dd><dt style="font-weight: 600">Sumber</dt><dd style="margin: 0">Dicantumkan di akhir setiap bab</dd></dl>
+</div></section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+renderVals() {
+const D = [["Sebelum Berkshire, ada anak yang menghitung. Buku ini membahas keputusan awal Buffett dan pola di balik setiap kesalahannya.", ["Umur sebelas, saham pertama", "Koran, bola golf, dan mesin pinball", "Buku yang mengubah cara menilai", "Kelas Benjamin Graham", "Kembali ke Omaha"]], ["Uang orang lain, aturan sendiri. Buku ini membedah tahun-tahun kemitraan Buffett dan cara ia membagi risiko.", ["Tujuh mitra pertama", "Aturan bagi hasil", "Puntung cerutu", "American Express saat krisis", "Menutup kemitraan"]], ["Pabrik tekstil yang hampir mati menjadi rumah bagi puluhan perusahaan. Buku ini mengikuti setiap belokannya.", ["Pabrik yang salah", "Membeli perusahaan asuransi", "Uang yang dititipkan", "Pelajaran dari toko permen", "Merek yang diminum dunia"]], ["Harga adalah yang kamu bayar, nilai adalah yang kamu dapat. Buku ini melatih cara membedakan keduanya.", ["Nilai intrinsik", "Batas aman", "Lingkaran kompetensi", "Parit ekonomi", "Pasar yang suka berubah hati"]], ["Buffett menulis kesalahannya sendiri setiap tahun. Buku ini mengumpulkan polanya supaya kamu tidak perlu mengulang.", ["Membeli karena kesal", "Pabrik sepatu yang mahal", "Saham maskapai", "Peluang yang dilewatkan", "Cara mencatat kesalahan"]], ["Kebanyakan hasil datang dari waktu. Buku ini membahas seni menunggu tanpa kehilangan arah.", ["Efek bola salju", "Duduk diam", "Kartu dengan dua puluh lubang", "Kas saat orang takut", "Mewariskan keputusan"]]], J = ["Modal Pertama", "Kemitraan", "Berkshire", "Cara Menilai", "Kesalahan", "Kesabaran"], N = ["I", "II", "III", "IV", "V", "VI"];
+const d = this.simpanan(), i = d.buku || 0, punya = d.punya || [];
+const milik = punya.includes('Kartu Arsip, semua judul') || punya.includes('Set enam buku') || punya.includes('Buku ' + N[i] + ', ' + J[i]);
+return { nomor: i, judul: J[i], no: N[i], sampul: 'Sampul buku ' + J[i], ringkas: D[i][0], bab: D[i][1].map((nama, k) => ({ nama, no: k + 1 })), milik: milik && i === 0, belum: !milik, gratis: i === 0 && !milik, nanti: i > 0,
+ambil: () => this.simpan({ p: Object.assign({}, d.p, { ['b' + i]: true }) }) };
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

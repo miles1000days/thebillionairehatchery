@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek kartu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 120px; min-height: 520px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px">
+<div style="flex: 1 1 460px; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(48px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -0.02em">Asli atau bukan?</h1><p style="margin: 24px 0 36px; max-width: 460px; font-size: 21px">Tulis nomor seri di kartu. Nama asli, email, dan umur pemilik tidak pernah ditampilkan.</p>
+<label for="seri" style="display: block; margin-bottom: 10px; font-weight: 600">Nomor seri</label><div style="display: flex; flex-wrap: wrap; gap: 12px; max-width: 540px"><input id="seri" type="text" maxlength="13" autocomplete="off" placeholder="TBH-E1-0007-W" value="{{ seri }}" onChange="{{ ketik }}" style="width: 100%; height: 58px; box-sizing: border-box; padding: 0 18px; background: #000000; color: #EDE6D6; border: 1px solid #C8963E; border-radius: 0; font-family: Inter, sans-serif; font-size: 19px; width: auto; flex: 1 1 240px; min-width: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: #F0C674"><button type="button" onClick="{{ cek }}" style="min-height: 56px; padding: 0 28px; background: #F0C674; color: #000000; border: 0; border-radius: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; cursor: pointer; min-height: 58px">Cek kartu</button></div>
+<div role="status" style="margin-top: 32px; min-height: 110px"><div style="font-family: 'Bodoni Moda', serif; font-size: 38px; line-height: 1.2; color: #F0C674">{{ hasil }}</div><p style="margin: 8px 0 0">{{ rincian }}</p></div></div>
+<div style="flex: 1 1 460px; min-width: 0"><sc-if value="{{ asli }}"><dc-import name="Kartu" nama="{{ alias }}" peran="Telur"></dc-import></sc-if><sc-if value="{{ kosong }}"><img src="gambar/kaca.webp" alt="Telur memeriksa lewat kaca pembesar" style="display: block; height: auto; width: min(100%, 480px); margin: 0 auto"></sc-if></div>
+</section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { seri: '', k: null };
+renderVals() {
+const d = this.simpanan(), alias = d.alias || 'Bara Senyap', k = this.state.k;
+const L = { 'TBH-E1-0007-W': ['Kartu asli', alias + ', peran Telur, Seri 01. Status aktif.'], 'TBH-E1-0012-V': ['Kartu tidak aktif', 'Nomor ini pernah terbit, tetapi sudah ditutup pemiliknya.'] };
+const h = k === null ? ['', 'Contoh: TBH-E1-0007-W'] : L[k] || (k ? ['Tidak ditemukan', 'Nomor ini tidak pernah diterbitkan TBH. Periksa lagi ejaannya.'] : ['', 'Tulis nomor seri yang ada di kartu.']);
+return { alias, seri: this.state.seri, ketik: (e) => this.setState({ seri: e.target.value.toUpperCase() }), cek: () => this.setState({ k: this.state.seri.trim() }), hasil: h[0], rincian: h[1], asli: k === 'TBH-E1-0007-W', kosong: k !== 'TBH-E1-0007-W' };
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

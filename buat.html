@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nama rahasia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+@keyframes tbhgambar{0%{stroke-dasharray:1;stroke-dashoffset:1}100%{stroke-dasharray:1;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 112px; min-height: 500px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div style="flex: 1 1 400px; min-width: 0">
+<sc-if value="{{ belum }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(50px, 6.6vw, 92px); line-height: 1; letter-spacing: -0.02em">Tinggalkan namamu di sini.</h1>
+<p style="margin: 0; max-width: 440px; font-size: 21px">Kami menukarnya dengan nama rahasia dan simbol yang hanya cocok dengan nama itu.</p>
+<div style="max-width: 480px"><label for="asli" style="display: block; margin-bottom: 10px; font-weight: 600">Nama panggilanmu</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><input id="asli" type="text" maxlength="30" autocomplete="off" value="{{ asli }}" onChange="{{ ketik }}" style="flex: 1 1 220px; min-width: 0; height: 60px; box-sizing: border-box; padding: 0 20px; background: #000000; color: #EDE6D6; border: 1px solid #C8963E; border-radius: 0; font-family: Inter, sans-serif; font-size: 20px"><button type="button" onClick="{{ ketuk }}" style="min-height: 56px; padding: 0 28px; background: #F0C674; color: #000000; border: 0; border-radius: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; cursor: pointer; min-height: 60px">Tukar nama</button></div>
+<p role="status" style="margin: 12px 0 0; min-height: 29px; color: #C9BFA9">{{ pesan }}</p></div>
+</div>
+</sc-if>
+<sc-if value="{{ sudah }}">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 21px; color: #C9BFA9">Mulai sekarang, di sini kamu dipanggil</p>
+<h1 role="status" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(50px, 6.6vw, 92px); line-height: 1; letter-spacing: -0.02em; color: #F0C674">{{ alias }}</h1>
+<p style="margin: 0; max-width: 440px; font-size: 20px">Huruf depannya masih milikmu. {{ sisaTeks }}</p>
+<div role="group" aria-label="Pilihan nama" style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ calon }}" as="c"><button type="button" aria-pressed="{{ c.aktif }}" onClick="{{ c.pilih }}" style="min-height: 48px; padding: 0 18px; border: 1px solid #C8963E; border-radius: 0; background: {{ c.latar }}; color: {{ c.warna }}; font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">{{ c.nama }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="{{ tujuan }}" onClick="{{ pakai }}" style="color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Pakai nama ini</a><sc-if value="{{ bisaLagi }}"><button type="button" onClick="{{ ketuk }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">Tukar lagi</button></sc-if><button type="button" onClick="{{ ulang }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer; border-color: #000000; color: #F0C674; text-decoration: underline; text-underline-offset: 6px">Ganti nama asli</button></div>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 500px; min-width: 0"><sc-if value="{{ belum }}"><img src="gambar/pena.webp" alt="Telur menulis nama dengan pena bulu" style="display: block; height: auto; width: min(100%, 560px); margin: 0 auto"></sc-if><sc-if value="{{ sudah }}"><dc-import name="Kartu" nama="{{ alias }}" polos="{{ belum }}" terbit="{{ tidak }}" peran="Telur"></dc-import></sc-if></div>
+</section>
+<section style="background: #EDE6D6; color: #0A0A0B"><div style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 64px 88px">
+<div style="flex: 1 1 440px; min-width: 0"><dc-import name="Simbol" nama="{{ contoh }}" huruf="ya" tema="terang"></dc-import></div>
+<div style="flex: 1 1 420px; min-width: 0"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.01em; font-weight: 600">Simbolnya bisa dibaca.</h2>
+<p style="margin: 24px 0 32px; font-size: 21px">Yang ini berbunyi <strong>{{ contoh }}</strong>. Anggota yang tahu caranya bisa membaca namamu tanpa kamu menyebutkannya.</p>
+<ol style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0B; font-size: 19px"><li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #A3987F"><span style="flex: 0 0 24px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 26px">1</span><span>Lingkaran memuat 26 huruf. A ada di puncak, lalu searah jarum jam.</span></li><li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #A3987F"><span style="flex: 0 0 24px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 26px">2</span><span>Mulai dari titik kosong. Ikuti garisnya dari huruf ke huruf.</span></li><li style="display: flex; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #A3987F"><span style="flex: 0 0 24px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 26px">3</span><span>Berhenti di titik paling besar. Itu huruf terakhir.</span></li></ol></div>
+</div></section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { asli: '', calon: [], pilih: 0, pesan: '' };
+renderVals() {
+const D = {"A": ["Arang", "Akar", "Angin", "Abu"], "B": ["Bara", "Batu", "Badai", "Baja"], "C": ["Cakar", "Cermin", "Cahaya", "Celah"], "D": ["Duri", "Dermaga", "Detak", "Debu"], "E": ["Embun", "Elang", "Emas", "Ekor"], "F": ["Fajar", "Fosil", "Fondasi", "Fragmen"], "G": ["Gagak", "Gerhana", "Gema", "Gerbang"], "H": ["Hujan", "Halilintar", "Hutan", "Haluan"], "I": ["Intan", "Isyarat", "Inti", "Ilalang"], "J": ["Jangkar", "Jejak", "Jurang", "Jala"], "K": ["Kabut", "Karang", "Kompas", "Kunci"], "L": ["Lentera", "Lembah", "Lumut", "Lonceng"], "M": ["Malam", "Menara", "Mata", "Magma"], "N": ["Nyala", "Nadi", "Naga", "Nakhoda"], "O": ["Ombak", "Obor", "Oase", "Orbit"], "P": ["Perisai", "Palung", "Pasak", "Purnama"], "Q": ["Quasar", "Quark", "Quartz", "Quadran"], "R": ["Rimba", "Rubah", "Rantai", "Relik"], "S": ["Sisik", "Samudra", "Sauh", "Senja"], "T": ["Taring", "Topan", "Titik", "Tebing"], "U": ["Ular", "Umbra", "Ufuk", "Urat"], "V": ["Vulkan", "Vega", "Vektor", "Volt"], "W": ["Waktu", "Waringin", "Wengi", "Walet"], "X": ["Xenon", "Xilem", "Xenolit", "Xilograf"], "Y": ["Yakut", "Yojana", "Yupa", "Yuda"], "Z": ["Zamrud", "Zenit", "Zirah", "Zarah"]};
+const S = ["Senyap", "Sunyi", "Kelam", "Purba", "Tembaga", "Perunggu", "Merah", "Hitam", "Pertama", "Terakhir", "Ketujuh", "Kesembilan", "Utara", "Selatan", "Timur", "Barat", "Dini", "Abadi", "Terpendam", "Tenang", "Terjaga", "Karam", "Kembar", "Tua", "Perak", "Besi", "Kuno", "Jauh", "Tajam", "Setia", "Liar", "Dingin"];
+const s = this.state, maks = 3, alias = s.calon[s.pilih] || 'Bara Senyap', sisa = maks - s.calon.length;
+return {
+asli: s.asli, pesan: s.pesan, alias, contoh: alias, belum: s.calon.length === 0, sudah: s.calon.length > 0, tidak: false,
+bisaLagi: sisa > 0, sisaTeks: sisa > 0 ? 'Kamu boleh menukar ' + sisa + ' kali lagi.' : 'Pilih satu dari tiga nama ini.',
+ketik: (e) => this.setState({ asli: e.target.value, pesan: '' }),
+ketuk: () => {
+const huruf = s.asli.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '')[0];
+if (!huruf) { this.setState({ pesan: 'Tulis namamu dengan huruf A sampai Z.' }); return; }
+if (sisa <= 0) return;
+let nama;
+do { nama = D[huruf][Math.floor(Math.random() * D[huruf].length)] + ' ' + S[Math.floor(Math.random() * S.length)]; } while (s.calon.some((c) => c.split(' ')[0] === nama.split(' ')[0]) || nama.split(' ')[0] === nama.split(' ')[1]);
+this.setState({ calon: s.calon.concat(nama), pilih: s.calon.length });
+},
+calon: s.calon.map((nama, i) => ({ nama, aktif: i === s.pilih, latar: i === s.pilih ? '#F0C674' : '#000000', warna: i === s.pilih ? '#000000' : '#EDE6D6', pilih: () => this.setState({ pilih: i }) })),
+tujuan: (this.simpanan().isi || []).length ? 'bayar.html' : 'anggota.html', pakai: () => this.simpan({ alias }),
+ulang: () => this.setState({ calon: [], pilih: 0, asli: '' })
+};
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

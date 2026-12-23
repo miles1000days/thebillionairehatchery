@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keanggotaan TBH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px 72px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(54px, 7.4vw, 100px); line-height: 1; letter-spacing: -0.02em">Kartu yang punya nomor.</h1>
+<p style="margin: 0; max-width: 440px; font-size: 21px">Nama rahasia dan simbolnya gratis. Nomor serinya terbit setelah pembelian pertamamu, dan siapa pun bisa mengecek keasliannya.</p>
+<a href="{{ tujuan }}" style="align-self: flex-start; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">{{ ajakan }}</a>
+</div>
+<div style="flex: 1 1 500px; min-width: 0"><dc-import name="Kartu" nama="{{ alias }}" terbit="{{ terbit }}" peran="Telur"></dc-import></div>
+</section>
+
+<section style="background: #EDE6D6; color: #0A0A0B">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 5vw, 64px)">
+<h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.01em; font-weight: 600; max-width: 820px">Ambil satu kunci, atau semuanya.</h2>
+<div style="margin-top: 64px; display: flex; flex-wrap: wrap; gap: 56px 48px">
+<div style="flex: 1 1 280px; min-width: 0"><h3 style="margin: 0; font-size: 24px">Pengunjung</h3><div style="margin: 8px 0 4px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 52px; line-height: 1.1">Rp0</div><p style="margin: 0 0 20px">untuk siapa pun</p><ul style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0B"><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Discord dan bedah kasus</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Teka-teki mingguan</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Bab pertama setiap buku</li></ul></div>
+<div style="flex: 1 1 280px; min-width: 0"><h3 style="margin: 0; font-size: 24px">Satuan</h3><div style="margin: 8px 0 4px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 52px; line-height: 1.1">Rp99.000</div><p style="margin: 0 0 20px">mulai dari, sekali bayar</p><ul style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0B"><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Buku Rp99.000, set enam Rp499.000</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Ruang kelas Rp149.000, enam ruang Rp749.000</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Investasi dan Risiko Kripto Rp249.000</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Ensiklopedia dan kartu bernomor</li></ul></div>
+<div style="flex: 1 1 320px; min-width: 0"><h3 style="margin: 0; font-size: 24px">Kartu Arsip</h3><div style="margin: 8px 0 4px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 52px; line-height: 1.1">Rp1.290.000</div><p style="margin: 0 0 20px">semua judul, sekali bayar</p><ul style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0B"><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Enam buku, enam ruang, dan kelas investasi</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Lebih hemat Rp207.000 daripada membeli tiga paket</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Edisi baru dari judul yang sama</li><li style="padding: 15px 0; border-bottom: 1px solid #A3987F">Nomor seri Seri 01, dibatasi 100 kartu</li></ul></div>
+</div>
+
+</div>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 5vw, 64px)"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.01em; margin-bottom: 40px">Uang tidak membeli pangkat.</h2><div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 56px 32px"><div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column"><div style="height: clamp(300px, 32vw, 430px); display: flex; align-items: flex-end; justify-content: center"><img src="gambar/diri.webp" alt="Telur berdiri dengan jubah hitam" style="display: block; height: auto; width: 62%; max-height: 100%; object-fit: contain; object-position: 50% 100%"></div><div style="border-top: 2px solid #C8963E; margin-top: 0; padding-top: 24px"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #F0C674">Telur</h3><p style="margin: 0; max-width: 320px; color: #C9BFA9">Semua orang mulai di sini, siapa pun dan berapa pun uangnya.</p></div></div><div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column"><div style="height: clamp(300px, 32vw, 430px); display: flex; align-items: flex-end; justify-content: center"><img src="gambar/retak.webp" alt="Telur retak dan memancarkan cahaya emas" style="display: block; height: auto; width: 74%; max-height: 100%; object-fit: contain; object-position: 50% 100%"></div><div style="border-top: 2px solid #C8963E; margin-top: 0; padding-top: 24px"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #F0C674">Retak</h3><p style="margin: 0; max-width: 320px; color: #C9BFA9">Kamu ikut empat pertemuan dan menyelesaikan dua kasus.</p></div></div><div style="flex: 1.9 1 300px; min-width: 0; display: flex; flex-direction: column"><div style="height: clamp(300px, 32vw, 430px); display: flex; align-items: flex-end; justify-content: center"><img src="gambar/menetas.webp" alt="Burung bermata merah dengan sayap terbuka" style="display: block; height: auto; width: 100%; max-height: 100%; object-fit: contain; object-position: 50% 100%"></div><div style="border-top: 2px solid #C8963E; margin-top: 0; padding-top: 24px"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1.1; color: #F0C674">Menetas</h3><p style="margin: 0; max-width: 320px; color: #C9BFA9">Karyamu membantu anggota lain membaca polanya.</p></div></div></div><p style="margin: 40px 0 0; color: #C9BFA9">Anggota lama TBH tetap mendapat buku dan ensiklopedia gratis.</p></section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 112px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px"><div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.01em">Sebelum kamu memilih.</h2><a href="perpustakaan.html" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Pilih di perpustakaan</a></div><div style="flex: 1 1 500px; min-width: 0; border-top: 1px solid #6B5327"><div style="padding: 24px 0; border-bottom: 1px solid #6B5327"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">Apa yang gratis?</h3><p style="margin: 0; color: #C9BFA9">Discord, bedah kasus, nama rahasia, simbol, dan bab pertama. Tidak ada batas waktu.</p></div><div style="padding: 24px 0; border-bottom: 1px solid #6B5327"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">Kapan nomor seri terbit?</h3><p style="margin: 0; color: #C9BFA9">Begitu pembayaran pertamamu masuk, apa pun yang kamu beli.</p></div><div style="padding: 24px 0; border-bottom: 1px solid #6B5327"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">Apakah kartu bisa dijual lagi?</h3><p style="margin: 0; color: #C9BFA9">Tidak. Kartu ini tanda akses, bukan aset investasi.</p></div><div style="padding: 24px 0; border-bottom: 1px solid #6B5327"><h3 style="margin: 0 0 8px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">Kalau berubah pikiran?</h3><p style="margin: 0; color: #C9BFA9">Uang kembali dalam 7 hari bila buku belum diunduh.</p></div></div></section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+renderVals() { const d = this.simpanan(), punya = !!d.alias; return { alias: d.alias || 'Bara Senyap', terbit: !d.mulai || !!d.terbit, tujuan: punya ? 'perpustakaan.html' : 'buat.html', ajakan: punya ? 'Pilih buku pertamamu' : 'Buat nama rahasia' }; }
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

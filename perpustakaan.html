@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpustakaan TBH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+<section style="display: flex; flex-wrap: wrap; align-items: stretch; margin-bottom: 80px; border-bottom: 1px solid #6B5327"><div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; padding: 72px 32px 72px max(clamp(20px, 5vw, 64px), calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 24px"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(52px, 7.6vw, 108px); line-height: 1; letter-spacing: -0.02em">Perpus&shy;takaan</h1><p style="margin: 0; max-width: 420px; font-size: 20px">Ambil satu judul, atau buka semuanya dengan Kartu Arsip. Bab pertama buku pertama selalu gratis.</p></div>
+<div style="flex: 1.1 1 340px; min-width: 0; min-height: clamp(360px, 40vw, 560px); position: relative; overflow: hidden"><img src="gambar/rak.webp" alt="Telur di atas tangga mengambil buku merah dari rak" style="position: absolute; right: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 34%"></div></section>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0px clamp(20px, 5vw, 64px); padding-bottom: 120px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 64px 56px">
+<div style="flex: 999 1 600px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 28px"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1.1">Membaca Warren Buffett</h2><span style="color: #C9BFA9">Rp99.000 per buku, set enam Rp499.000</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(140px, 28%), 1fr)); gap: 36px 20px">
+<sc-for list="{{ buku }}" as="b">
+<div>
+<a class="naik" href="buku.html" onClick="{{ b.lihat }}" aria-label="{{ b.nama }}, lihat isi buku" style="display: block; text-decoration: none"><dc-import name="Sampul" i="{{ b.i }}"></dc-import></a>
+<div style="margin-top: 14px"><button type="button" aria-pressed="{{ b.ada }}" onClick="{{ b.pilih }}" style="width: 100%; min-height: 48px; border: 1px solid #C8963E; border-radius: 0; background: {{ b.latar }}; color: {{ b.warna }}; font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">{{ b.label }}</button></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin: 96px 0 20px"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 44px; line-height: 1.1">Enam ruang kelas</h2><span style="color: #C9BFA9">Rp149.000 per ruang, enam ruang Rp749.000</span></div>
+<div style="border-top: 1px solid #6B5327">
+<sc-for list="{{ ruang }}" as="r">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 18px 0; border-bottom: 1px solid #6B5327">
+<span style="flex: 0 0 44px; font-family: 'Bodoni Moda', serif; font-size: 28px; color: #C8963E">{{ r.no }}</span>
+<span style="flex: 1 1 300px; min-width: 0"><span style="display: block; font-family: 'Bodoni Moda', serif; font-size: 30px; line-height: 1.2">{{ r.nama }}</span><span style="color: #C9BFA9">{{ r.isi }}</span></span>
+<span style="flex: 0 0 150px"><button type="button" aria-pressed="{{ r.ada }}" onClick="{{ r.pilih }}" style="width: 100%; min-height: 48px; border: 1px solid #C8963E; border-radius: 0; background: {{ r.latar }}; color: {{ r.warna }}; font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">{{ r.label }}</button></span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 96px; background: #EDE6D6; color: #0A0A0B; padding: 0 clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px 40px"><img src="gambar/kail.webp" alt="Tangan memegang kail dengan label harga" style="display: block; height: auto; width: 230px; flex: 0 0 auto; align-self: flex-start">
+<div style="flex: 1 1 280px; min-width: 0; padding: 40px 0 0 28px"><h2 style="margin: 0 0 16px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 44px; line-height: 1.08">Investasi dan Risiko Kripto</h2><p style="margin: 0">Menilai aset, menghitung risiko habis, dan mengenali penipuan. Ditulis TBH dari sumber publik yang dicantumkan, tanpa sinyal beli atau jual.</p></div>
+<div style="flex: 0 1 200px; padding-left: 28px"><div style="margin-bottom: 14px; font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 34px; line-height: 1.1">Rp249.000</div><button type="button" aria-pressed="{{ inv.ada }}" onClick="{{ inv.pilih }}" style="width: 100%; min-height: 48px; border: 1px solid #C8963E; border-radius: 0; background: {{ inv.latar }}; color: {{ inv.warna }}; font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">{{ inv.label }}</button></div>
+</div>
+</div>
+<aside aria-label="Pilihanmu" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; border: 1px solid #C8963E; padding: 32px">
+<h2 style="margin: 0 0 20px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 34px; line-height: 1.1">Pilihanmu</h2>
+<sc-if value="{{ kosong }}"><p style="margin: 0 0 20px; color: #C9BFA9">Belum ada. Pilih buku atau ruang kelas.</p></sc-if>
+<sc-for list="{{ isi }}" as="i">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #6B5327"><span>{{ i.nama }}</span><span style="white-space: nowrap">{{ i.harga }}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid #C8963E; font-weight: 600"><span>Total</span><span style="font-family: 'Bodoni Moda', serif; font-size: 34px; line-height: 1.1; color: #F0C674">{{ total }}</span></div>
+<p role="status" style="margin: 0 0 24px; min-height: 58px; color: #C9BFA9">{{ catatan }}</p>
+<a href="{{ tujuan }}" onClick="{{ lanjut }}" style="display: block; text-align: center; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">{{ ajakan }}</a>
+<button type="button" onClick="{{ semua }}" style="margin-top: 12px; width: 100%; min-height: 56px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">Ambil Kartu Arsip</button>
+<p style="margin: 20px 0 0; font-size: 16px; color: #C9BFA9">Setiap pembelian menerbitkan kartu bernomor dan membuka Ensiklopedia 1.880 konsep.</p>
+</aside>
+</div>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { p: null };
+renderVals() {
+const d = this.simpanan(), p = this.state.p || d.p || {}, punya = d.punya || [], arsip = punya.includes('Kartu Arsip, semua judul');
+const milik = (id, nama) => arsip || (id === 'inv' ? punya.includes('Investasi dan Risiko Kripto') : id[0] === 'b' ? punya.includes('Set enam buku') || punya.some((x) => x.startsWith('Buku ') && x.endsWith(', ' + nama)) : punya.includes('Enam ruang kelas') || punya.includes('Ruang ' + nama));
+const rp = (n) => 'Rp' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const alih = (id, nama) => { const m = milik(id, nama), on = !m && !!p[id]; return { ada: on, latar: on ? '#F0C674' : '#000000', warna: on ? '#000000' : '#EDE6D6', label: m ? 'Sudah dimiliki' : on ? 'Dipilih' : 'Pilih', lihat: () => this.simpan({ buku: Number(id.slice(1)) }), pilih: () => { if (m) return; const q = Object.assign({}, p, { [id]: !p[id] }); this.simpan({ p: q }); this.setState({ p: q }); } }; };
+const no = ["I", "II", "III", "IV", "V", "VI"];
+const buku = ["Modal Pertama", "Kemitraan", "Berkshire", "Cara Menilai", "Kesalahan", "Kesabaran"].map((nama, i) => Object.assign({ nama, no: no[i], i }, alih('b' + i, nama)));
+const isiR = ['Permainan, sinyal, kontrak, negosiasi', 'Umpan balik, jaringan, titik kritis', 'Kendala, rute, antrean, alokasi', 'Nilai waktu, opsi, risiko ekor', 'Bias, risiko, pilihan, narasi', 'Data, sebab-akibat, agen AI'];
+const ruang = ["Langkah", "Jaringan", "Presisi", "Modal", "Pikiran", "Mesin"].map((nama, i) => Object.assign({ nama, no: no[i], isi: '4 modul. ' + isiR[i] }, alih('r' + i, nama)));
+const nb = buku.filter((x) => x.ada).length, nr = ruang.filter((x) => x.ada).length;
+let isi = [];
+if (nb === 6) isi.push({ nama: 'Set enam buku', n: 499000 }); else buku.filter((x) => x.ada).forEach((x) => isi.push({ nama: 'Buku ' + x.no + ', ' + x.nama, n: 99000 }));
+if (nr === 6) isi.push({ nama: 'Enam ruang kelas', n: 749000 }); else ruang.filter((x) => x.ada).forEach((x) => isi.push({ nama: 'Ruang ' + x.nama, n: 149000 }));
+if (p.inv && !milik('inv')) isi.push({ nama: 'Investasi dan Risiko Kripto', n: 249000 });
+let t = isi.reduce((a, x) => a + x.n, 0);
+let catatan = 'Kartu Arsip membuka semuanya dengan Rp1.290.000.';
+if (t === 499000 * (nb === 6) + 749000 * (nr === 6) && nb === 6 && nr !== 6) catatan = 'Set enam buku: hemat Rp95.000.';
+if (t >= 1290000) { t = 1290000; isi = [{ nama: 'Kartu Arsip, semua judul', n: t }]; catatan = 'Pilihanmu dihitung sebagai Kartu Arsip karena lebih hemat.'; }
+return {
+tujuan: isi.length ? 'bayar.html' : '#', ajakan: isi.length ? 'Lanjut ke pembayaran' : 'Pilih satu judul dulu', lanjut: () => this.simpan({ isi: isi.map((x) => ({ nama: x.nama, harga: rp(x.n) })), total: rp(t) }),
+buku, ruang, inv: alih('inv'), kosong: isi.length === 0,
+isi: isi.map((x) => ({ nama: x.nama, harga: rp(x.n) })), total: rp(t), catatan,
+semua: () => { const q = { inv: true }; for (let i = 0; i < 6; i++) { q['b' + i] = true; q['r' + i] = true; } this.simpan({ p: q }); this.setState({ p: q }); }
+};
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

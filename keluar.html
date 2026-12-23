@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pintu keluar TBH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 120px; min-height: 480px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px">
+<div style="flex: 1 1 440px; min-width: 0"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(48px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -0.02em">{{ judul }}</h1><p style="margin: 24px 0 0; max-width: 460px; font-size: 21px">{{ isi }}</p><img src="gambar/pergi.webp" alt="Telur melambaikan tangan di ambang pintu" style="display: block; height: auto; width: min(100%, 420px); margin-top: 36px"></div>
+<div style="flex: 1 1 460px; min-width: 0"><sc-if value="{{ awal }}"><div style="padding: 28px 0; border-top: 1px solid #6B5327"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 38px; line-height: 1.1; margin-bottom: 10px">Rehat</h2><p style="margin: 0 0 20px">Notifikasi berhenti. Buku, kartu, dan peranmu tetap aman.</p><button type="button" onClick="{{ rehat }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">Mulai rehat</button></div>
+<div style="padding: 28px 0; border-top: 1px solid #6B5327; border-bottom: 1px solid #6B5327"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 38px; line-height: 1.1; margin-bottom: 10px">Keluar dan hapus data</h2><p style="margin: 0 0 20px">Kartu ditutup dan semua datamu dihapus. Unduh dulu bukumu, karena ini tidak bisa dibatalkan.</p><sc-if value="{{ tanya }}"><button type="button" onClick="{{ yakin }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">Hapus dataku</button></sc-if><sc-if value="{{ konfirmasi }}"><div role="alert"><p style="margin: 0 0 14px; font-weight: 600">Yakin menghapus semuanya?</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ hapus }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer; background: #B3121D; border-color: #B3121D; color: #FFFFFF">Ya, hapus</button><button type="button" onClick="{{ urung }}" style="min-height: 56px; padding: 0 24px; border: 1px solid #C8963E; border-radius: 0; background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-weight: 600; font-size: 17px; cursor: pointer">Tidak jadi</button></div></div></sc-if></div></sc-if>
+<sc-if value="{{ akhir }}"><div style="padding-top: 12px"><a href="beranda.html" style="display: inline-block; color: #000000; background: #F0C674; text-decoration: none; font-weight: 600; line-height: 56px; padding: 0 28px">Kembali ke beranda</a></div></sc-if></div></section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { t: 0 };
+renderVals() {
+const t = this.state.t, ke = (n) => () => this.setState({ t: n });
+return { awal: t < 2, akhir: t >= 2, tanya: t === 0, konfirmasi: t === 1, yakin: ke(1), urung: ke(0), rehat: ke(2),
+hapus: () => { try { localStorage.setItem('tbh2', JSON.stringify({ mulai: true })); } catch (e) {} this.setState({ t: 3 }); },
+judul: ['Pintunya tidak dikunci.', 'Pintunya tidak dikunci.', 'Selamat beristirahat.', 'Datamu sudah dihapus.'][t], isi: ['Tidak perlu alasan, dan tidak ada yang akan membujukmu.', 'Tidak perlu alasan, dan tidak ada yang akan membujukmu.', 'Kembali kapan saja lewat email yang sama.', 'Terima kasih sudah mampir. Kamu boleh kembali kapan saja.'][t] };
+}
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>

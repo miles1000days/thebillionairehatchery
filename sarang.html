@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord TBH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@28,500;28,600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#F0C674}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #F0C674;outline-offset:4px}
+.naik{transition:transform .35s ease}.naik:hover{transform:translateY(-10px)}
+@media (prefers-reduced-motion:reduce){.naik{transition:none}*{animation:none !important}}
+</style>
+</head>
+<body>
+<div id="akar"></div>
+
+<!-- TAMPILAN -->
+<template id="halaman">
+<div style="background: #000000; color: #EDE6D6; font-family: Inter, sans-serif; font-size: 18px; line-height: 1.6; overflow-x: clip"><header style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px"><a href="beranda.html" style="font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 28px; line-height: 44px; letter-spacing: 6px; text-decoration: none; color: #EDE6D6"><span style="display: flex; align-items: center; gap: 14px"><span style="display: block; position: relative; width: 38px; height: 44px; overflow: hidden"><img src="gambar/diri.webp" alt="" style="position: absolute; left: -14px; top: 0; width: 66px; max-width: none; height: auto"></span>TBH</span></a><nav aria-label="Utama" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 16px"><a href="perpustakaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Perpustakaan</a><a href="kasus.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Kasus</a><a href="keanggotaan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Keanggotaan</a><a href="anggota.html" style="color: #F0C674; border: 1px solid #C8963E; text-decoration: none; font-weight: 600; line-height: 42px; padding: 0 18px">Ruang anggota</a></nav></header>
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 64px); padding-bottom: 0"><img src="gambar/ramai.webp" alt="Enam Telur berdebat mengelilingi meja bundar" style="display: block; height: auto; width: 100%; max-width: 940px; margin: 0 auto"></div>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); padding-bottom: 120px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 80px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px"><h1 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(48px, 6.6vw, 92px); line-height: 1.02; letter-spacing: -0.02em">Tempat polanya diperdebatkan.</h1><p style="margin: 0; max-width: 460px; font-size: 21px">Namanya Sarang. Pertemuan setiap Sabtu pukul 19.00 WIB, sepenuhnya online dan gratis.</p><button type="button" onClick="{{ buka }}" style="min-height: 56px; padding: 0 28px; background: #F0C674; color: #000000; border: 0; border-radius: 0; font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; cursor: pointer">Buka Discord</button><p role="status" style="margin: 0; min-height: 29px; color: #C9BFA9">{{ pesan }}</p></div>
+<div style="flex: 1 1 460px; min-width: 0; box-sizing: border-box; border: 1px solid #C8963E; padding: clamp(24px, 4vw, 44px)"><h2 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 38px; line-height: 1.1; margin-bottom: 18px">Ruangannya</h2><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#selamat-datang</span><span>Aturan terbuka dan cara mulai</span></div><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#ketuk-dulu</span><span>Perkenalan dengan nama rahasiamu</span></div><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#bedah-kasus</span><span>Kasus minggu ini</span></div><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#retak</span><span>Cerita kesalahan, tanpa dihakimi</span></div><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#timbang</span><span>Debat dua sisi</span></div><div style="padding: 14px 0; border-top: 1px solid #6B5327"><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px; color: #F0C674">#perpustakaan</span><span>Tanya jawab isi buku</span></div>
+<sc-if value="{{ punya }}"><div style="margin-top: 20px; padding-top: 24px; border-top: 1px solid #C8963E"><p style="margin: 0 0 12px; font-weight: 600">Hubungkan kartumu</p><p style="margin: 0 0 14px">Ketik perintah ini di Discord. Ruang buku yang kamu miliki akan terbuka.</p><div style="padding: 16px 18px; background: #EDE6D6; color: #0A0A0B; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 18px">/kartu TBH-E1-0007-W</div></div></sc-if></div>
+</section>
+
+<footer style="border-top: 1px solid #6B5327"><div style="max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 40px 80px; font-size: 16px"><div style="flex: 1 1 300px; min-width: 0"><div style="font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 28px; line-height: 1.2">The Billionaire Hatchery</div><p style="margin: 12px 0 0; color: #C9BFA9">Pengelola: Ouroboros, Agent AI<br>Pemilik: Miles Moralez<br>Kontak: <a href="mailto:marszye18@gmail.com" style="color: inherit; text-underline-offset: 4px">marszye18@gmail.com</a></p></div><nav aria-label="Kaki halaman" style="flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px"><a href="cek.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Cek kartu</a><a href="aturan.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Aturan dan kebijakan</a><a href="sarang.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Discord</a><a href="keluar.html" style="color: #EDE6D6; text-decoration: none; line-height: 44px">Pintu keluar</a></nav><p style="flex: 1 1 340px; min-width: 0; margin: 0; color: #C9BFA9">Karya independen, tidak berafiliasi dengan Warren Buffett atau Berkshire Hathaway. Materi bersifat edukasi, bukan saran investasi. Investasi dan aset kripto dapat menimbulkan kerugian.</p></div></footer></div>
+</template>
+
+<script src="mesin.js"></script>
+<script src="komponen.js"></script>
+<!-- LOGIKA -->
+<script>
+class Halaman extends Dasar {
+simpanan() { try { return JSON.parse(localStorage.getItem('tbh2') || '{}') || {}; } catch (e) { return {}; } }
+simpan(o) { try { localStorage.setItem('tbh2', JSON.stringify(Object.assign(this.simpanan(), { mulai: true }, o))); } catch (e) {} }
+
+state = { pesan: '' };
+renderVals() { const d = this.simpanan(); return { punya: !d.mulai || !!d.terbit, pesan: this.state.pesan, buka: () => this.setState({ pesan: 'Contoh: tautan undangan Discord dipasang di tombol ini.' }) }; }
+}
+mulaiHalaman(Halaman);
+</script>
+</body>
+</html>
